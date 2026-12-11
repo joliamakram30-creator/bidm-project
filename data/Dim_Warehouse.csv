@@ -1,0 +1,7 @@
+Warehouse_Key,Warehouse_ID,Warehouse_Name,City,State,Country,Capacity
+-1,UNKNOWN,Unknown Warehouse,,,,
+1,WH01,Ahmedabad DC,Ahmedabad,Gujarat,India,75351
+2,WH02,Mumbai DC,Mumbai,Maharashtra,India,64685
+3,WH03,Bengaluru DC,Bengaluru,Karnataka,India,41998
+4,WH04,Delhi NCR DC,Delhi NCR,,India,78050
+5,WH05,Chennai DC,Chennai,Tamil Nadu,India,44651

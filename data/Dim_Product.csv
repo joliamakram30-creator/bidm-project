@@ -1,0 +1,82 @@
+Product_Key,Product_ID,Product_Name,Category,Sub_Category,Unit_Cost,Unit_Price,Supplier_ID,Supplier_Name
+-1,UNKNOWN,Unknown Product,,,,,,
+1,P0001,Footwear Item 1,Apparel,Footwear,8709.33,13273.03,SUP004,Germany Supplier 4
+2,P0002,Skincare Item 2,Personal Care,Skincare,2692.75,3282.40,SUP006,Thailand Supplier 6
+3,P0003,Men Item 3,Apparel,Men,12856.38,15821.97,SUP008,USA Supplier 8
+4,P0004,Audio Item 4,Electronics,Audio,11389.87,16170.45,SUP007,India Supplier 7
+5,P0005,Staples Item 5,Grocery,Staples,10805.97,16679.59,SUP009,China Supplier 9
+6,P0006,Cookware Item 6,Home & Kitchen,Cookware,6509.79,8061.70,SUP010,India Supplier 10
+7,P0007,Laptops Item 7,Electronics,Laptops,,12159.13,SUP005,Germany Supplier 5
+8,P0008,Dairy Item 8,Grocery,Dairy,8782.26,13171.92,SUP010,India Supplier 10
+9,P0009,Laptops Item 9,Electronics,Laptops,9765.21,15500.53,SUP004,Germany Supplier 4
+10,P0010,Appliances Item 10,Home & Kitchen,Appliances,1312.44,1805.04,SUP012,Thailand Supplier 12
+11,P0011,Snacks Item 11,Grocery,Snacks,6266.32,7612.04,SUP007,India Supplier 7
+12,P0012,Men Item 12,Apparel,Men,672.13,777.16,SUP009,China Supplier 9
+13,P0013,Kids Item 13,Apparel,Kids,7435.16,9318.82,SUP011,Germany Supplier 11
+14,P0014,Snacks Item 14,Grocery,Snacks,4981.43,6024.14,SUP010,India Supplier 10
+15,P0015,Cookware Item 15,Home & Kitchen,Cookware,2210.64,3216.36,SUP011,Germany Supplier 11
+16,P0016,Wellness Item 16,Personal Care,Wellness,1595.87,1922.74,,
+17,P0017,Snacks Item 17,Grocery,Snacks,8835.29,12173.69,SUP001,India Supplier 1
+18,P0018,Laptops Item 18,Electronics,Laptops,2600.36,3802.81,SUP006,Thailand Supplier 6
+19,P0019,Haircare Item 19,Personal Care,Haircare,13880.55,19592.43,SUP003,USA Supplier 3
+20,P0020,Appliances Item 20,Home & Kitchen,Appliances,8736.86,10832.82,SUP011,Germany Supplier 11
+21,P0021,Cookware Item 21,Home & Kitchen,Cookware,5235.70,7915.62,SUP003,USA Supplier 3
+22,P0022,Laptops Item 22,Electronics,Laptops,8884.19,13076.93,SUP003,USA Supplier 3
+23,P0023,Men Item 23,Apparel,Men,,579.56,SUP003,USA Supplier 3
+24,P0024,Appliances Item 24,Home & Kitchen,Appliances,14380.46,17385.63,SUP008,USA Supplier 8
+25,P0025,Skincare Item 25,Personal Care,Skincare,7260.44,8753.83,SUP007,India Supplier 7
+26,P0026,Staples Item 26,Grocery,Staples,11751.89,18419.95,SUP012,Thailand Supplier 12
+27,P0027,Skincare Item 27,Personal Care,Skincare,1286.81,1710.05,SUP005,Germany Supplier 5
+28,P0028,Wellness Item 28,Personal Care,Wellness,7325.54,9416.45,SUP004,Germany Supplier 4
+29,P0029,Kids Item 29,Apparel,Kids,7386.07,10117.90,SUP001,India Supplier 1
+30,P0030,Hygiene Item 30,Personal Care,Hygiene,14070.51,20378.16,SUP001,India Supplier 1
+31,P0031,Women Item 31,Apparel,Women,8597.33,13584.04,SUP005,Germany Supplier 5
+32,P0032,Kids Item 32,Apparel,Kids,7128.67,9116.86,SUP012,Thailand Supplier 12
+33,P0033,Furniture Item 33,Home & Kitchen,Furniture,4041.29,6329.32,SUP007,India Supplier 7
+34,P0034,Cookware Item 34,Home & Kitchen,Cookware,5006.96,5814.02,SUP011,Germany Supplier 11
+35,P0035,Accessories Item 35,Electronics,Accessories,7834.05,10966.41,SUP002,Bangladesh Supplier 2
+36,P0036,Wellness Item 36,Personal Care,Wellness,6611.73,9489.74,SUP002,Bangladesh Supplier 2
+37,P0037,Mobiles Item 37,Electronics,Mobiles,373.10,446.84,SUP011,Germany Supplier 11
+38,P0038,Haircare Item 38,Personal Care,Haircare,12403.06,15046.81,SUP002,Bangladesh Supplier 2
+39,P0039,Accessories Item 39,Electronics,Accessories,13447.60,18000.98,SUP001,India Supplier 1
+40,P0040,Appliances Item 40,Home & Kitchen,Appliances,2146.72,3402.13,SUP005,Germany Supplier 5
+41,P0041,Appliances Item 41,Home & Kitchen,Appliances,8332.84,11817.79,SUP012,Thailand Supplier 12
+42,P0042,Furniture Item 42,Home & Kitchen,Furniture,1673.21,2626.71,SUP009,China Supplier 9
+43,P0043,Appliances Item 43,Home & Kitchen,Appliances,10099.99,15270.81,SUP002,Bangladesh Supplier 2
+44,P0044,Staples Item 44,Grocery,Staples,4254.45,5787.42,SUP011,Germany Supplier 11
+45,P0045,Appliances Item 45,Home & Kitchen,Appliances,9908.37,14893.70,SUP011,Germany Supplier 11
+46,P0046,Kids Item 46,Apparel,Kids,10918.57,12643.99,SUP010,India Supplier 10
+47,P0047,Decor Item 47,Home & Kitchen,Decor,11541.28,13839.32,,
+48,P0048,Snacks Item 48,Grocery,Snacks,1660.73,2529.70,SUP003,USA Supplier 3
+49,P0049,Beverages Item 49,Grocery,Beverages,13744.38,20734.33,SUP012,Thailand Supplier 12
+50,P0050,Dairy Item 50,Grocery,Dairy,3491.70,4381.00,SUP004,Germany Supplier 4
+51,P0051,Staples Item 51,Grocery,Staples,,846.25,SUP010,India Supplier 10
+52,P0052,Laptops Item 52,Electronics,Laptops,8345.04,11872.55,SUP007,India Supplier 7
+53,P0053,Mobiles Item 53,Electronics,Mobiles,5595.29,8619.45,SUP010,India Supplier 10
+54,P0054,Women Item 54,Apparel,Women,12455.36,17704.03,SUP008,USA Supplier 8
+55,P0055,Audio Item 55,Electronics,Audio,12133.36,16206.01,SUP008,USA Supplier 8
+56,P0056,Beverages Item 56,Grocery,Beverages,4791.23,6316.68,SUP008,USA Supplier 8
+57,P0057,Cookware Item 57,Home & Kitchen,Cookware,14295.85,19179.98,SUP010,India Supplier 10
+58,P0058,Appliances Item 58,Home & Kitchen,Appliances,4399.22,6349.70,SUP009,China Supplier 9
+59,P0059,Snacks Item 59,Grocery,Snacks,7750.10,11938.03,SUP002,Bangladesh Supplier 2
+60,P0060,Haircare Item 60,Personal Care,Haircare,3876.68,5250.01,,
+61,P0061,Beverages Item 61,Grocery,Beverages,14043.85,17716.71,SUP007,India Supplier 7
+62,P0062,Audio Item 62,Electronics,Audio,,3154.93,SUP004,Germany Supplier 4
+63,P0063,Cookware Item 63,Home & Kitchen,Cookware,721.41,1071.80,SUP007,India Supplier 7
+64,P0064,Beverages Item 64,Grocery,Beverages,6554.70,9946.47,SUP012,Thailand Supplier 12
+65,P0065,Cookware Item 65,Home & Kitchen,Cookware,14886.01,17824.14,SUP011,Germany Supplier 11
+66,P0066,Beverages Item 66,Grocery,Beverages,13380.58,15788.44,SUP011,Germany Supplier 11
+67,P0067,Snacks Item 67,Grocery,Snacks,11241.69,15935.04,SUP006,Thailand Supplier 6
+68,P0068,Audio Item 68,Electronics,Audio,13367.35,16251.73,SUP010,India Supplier 10
+69,P0069,Beverages Item 69,Grocery,Beverages,13407.03,20393.42,SUP005,Germany Supplier 5
+70,P0070,Decor Item 70,Home & Kitchen,Decor,7806.93,10068.21,SUP009,China Supplier 9
+71,P0071,Women Item 71,Apparel,Women,4773.14,5798.14,SUP008,USA Supplier 8
+72,P0072,Furniture Item 72,Home & Kitchen,Furniture,11591.59,18134.31,SUP003,USA Supplier 3
+73,P0073,Mobiles Item 73,Electronics,Mobiles,9941.84,12173.68,SUP004,Germany Supplier 4
+74,P0074,Women Item 74,Apparel,Women,5636.18,7203.74,SUP001,India Supplier 1
+75,P0075,Dairy Item 75,Grocery,Dairy,1462.28,1782.70,SUP002,Bangladesh Supplier 2
+76,P0076,Skincare Item 76,Personal Care,Skincare,11214.50,13479.50,SUP006,Thailand Supplier 6
+77,P0077,Women Item 77,Apparel,Women,3973.78,4607.66,SUP006,Thailand Supplier 6
+78,P0078,Kids Item 78,Apparel,Kids,14055.36,16514.04,SUP002,Bangladesh Supplier 2
+79,P0079,Staples Item 79,Grocery,Staples,3652.51,4487.43,SUP006,Thailand Supplier 6
+80,P0080,Hygiene Item 80,Personal Care,Hygiene,1885.23,2213.30,SUP008,USA Supplier 8
