@@ -10,7 +10,8 @@ This repository covers the Python EDA stage: loading and merging the star schema
 
 - data folder: the five source tables, the features table and its dictionary
 - notebooks folder: 01 load and describe, 02 trends, relationships and features
-- outputs folder: charts produced by notebook 01
+- outputs folder: charts produced by the notebooks
+- requirements.txt: the Python packages needed to run them
 
 ## Data
 
@@ -22,7 +23,7 @@ Merged, the fact table and its dimensions give 18,695 rows and 41 columns. Inven
 
 01_load_and_describe.ipynb loads the five tables, merges them, runs data quality checks on duplicates, keys and missing values, describes the numeric and categorical distributions, flags IQR outliers, and saves 15 charts to outputs/figures.
 
-02_trends_relationships_features.ipynb covers monthly trends, correlations between the numeric variables, group comparisons by category, warehouse and operation type, return rates, and the aggregation that produces the feature table. It has 10 charts, inline.
+02_trends_relationships_features.ipynb covers monthly trends, correlations between the numeric variables, chi-square tests of the operation mix across warehouses and categories, group comparisons, return rates, and the aggregation that produces the feature table. It has 10 charts, inline.
 
 ## The feature table
 
@@ -32,9 +33,11 @@ features_data_dictionary.md explains every column, the rules applied, and the ca
 
 ## Running the notebooks
 
-Open them in order from Jupyter or VS Code, with the data folder in place. Each notebook resolves the project root itself, so it runs from inside the notebooks folder or from the project root.
+Install the dependencies first:
 
-Requirements: Python 3, pandas, numpy, matplotlib.
+pip install -r requirements.txt
+
+Then open the notebooks in order from Jupyter or VS Code, with the data folder in place. Each notebook resolves the project root itself, so it runs from inside the notebooks folder or from the project root.
 
 ## Authors
 
