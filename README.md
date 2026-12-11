@@ -1,29 +1,33 @@
-# BIDM: Python EDA of warehouse operations data
+# BIDM: supply chain inventory data warehouse
 
 Course project for Business Intelligence and Data Mining (BIDM).
 
-One year of warehouse operations for a distribution business: sales, returns, purchases and weekly inventory snapshots across five distribution centres in India, September 2025 to August 2026.
+An end-to-end BI pipeline on one year of warehouse operations data for a distribution business: sales, returns, purchases and weekly inventory snapshots across five distribution centres in India, September 2025 to August 2026.
 
-This repository covers the Python EDA stage: loading and merging the star schema, data quality checks, distributions and outliers, trends over time, relationships between variables, and the monthly feature table the mining stage builds on.
+## What the project covers
 
-## Repository structure
+The work is split into ten tasks, one folder each:
 
-- data folder: the five source tables, the features table and its dictionary
-- notebooks folder: 01 load and describe, 02 trends, relationships and features
-- outputs folder: charts produced by the notebooks
-- requirements.txt: the Python packages needed to run them
+- 01-business-problem: business problem and market research
+- 02-data-warehouse-design: star schema design
+- 03-etl-cleaning: ETL script, cleaning report and cleaned data
+- 04-database-implementation: tables, keys and loaded data
+- 05-olap: OLAP analysis
+- 06-python-eda: Python exploratory and statistical analysis
+- 07-data-mining: data mining
+- 08-streamlit: Streamlit dashboard
+- 09-power-bi: Power BI dashboard
+- 10-report-presentation: final report and presentation
 
-## Data
+## Task 6: Python EDA
 
-The five CSVs form a star schema: Fact_Operations (18,695 rows) with Dim_Date, Dim_Product, Dim_Supplier and Dim_Warehouse.
+The code for the Python stage is at the top level of the repository.
 
-Merged, the fact table and its dimensions give 18,695 rows and 41 columns. Inventory snapshots are 56.7% of the rows, sales 32.1%, and the rest are purchases and returns.
+notebooks/01_load_and_describe.ipynb loads the five tables, merges them, runs data quality checks on duplicates, keys and missing values, describes the numeric and categorical distributions, flags IQR outliers, and saves 15 charts to outputs/figures.
 
-## Notebooks
+notebooks/02_trends_relationships_features.ipynb covers monthly trends, correlations between the numeric variables, chi-square tests of the operation mix across warehouses and categories, group comparisons, return rates, and the aggregation that produces the feature table. It has 10 charts, inline.
 
-01_load_and_describe.ipynb loads the five tables, merges them, runs data quality checks on duplicates, keys and missing values, describes the numeric and categorical distributions, flags IQR outliers, and saves 15 charts to outputs/figures.
-
-02_trends_relationships_features.ipynb covers monthly trends, correlations between the numeric variables, chi-square tests of the operation mix across warehouses and categories, group comparisons, return rates, and the aggregation that produces the feature table. It has 10 charts, inline.
+data/ holds the five source tables, plus features_for_mining.csv and its data dictionary. outputs/figures holds the charts from both notebooks. requirements.txt lists the Python packages.
 
 ## The feature table
 
@@ -38,7 +42,3 @@ Install the dependencies first:
 pip install -r requirements.txt
 
 Then open the notebooks in order from Jupyter or VS Code, with the data folder in place. Each notebook resolves the project root itself, so it runs from inside the notebooks folder or from the project root.
-
-## Authors
-
-Julia Makram and Mariam Nagy. BIDM project
