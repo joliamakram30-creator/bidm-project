@@ -1,0 +1,1 @@
+The code for this task is at the top level of the repository: notebooks/ for the two notebooks, data/ for the source tables and the feature table, and outputs/figures for the charts. build_star.py rebuilds the star schema tables and VERIFICATION.md records the checks against the database.
