@@ -181,18 +181,6 @@ def tile(idx, icon, big, text, c1, c2):
                 unsafe_allow_html=True)
 
 
-def gauge(title, value, rng, steps, target):
-    if pd.isna(value):
-        return
-    f = go.Figure(go.Indicator(
-        mode="gauge+number", value=value, number=dict(suffix="%", font=dict(family="Sora, sans-serif", size=34, color=INK)),
-        title=dict(text=title, font=dict(size=14, family="Sora, sans-serif")),
-        gauge=dict(axis=dict(range=rng), bar=dict(color=VIOLET, thickness=0.3), borderwidth=0,
-                   steps=[dict(range=[a, b], color=c) for a, b, c in steps],
-                   threshold=dict(line=dict(color=INK, width=4), thickness=0.85, value=target))))
-    show(f, 250, margin=dict(l=34, r=34, t=70, b=10))
-
-
 # ------------------------------------------------------------------ data and filters
 data = st.cache_data(bd.load_all)()
 ops, inv_seg, sup_seg, po_risk, models = (data[k] for k in ("ops", "inv_seg", "sup_seg", "po_risk", "models"))
@@ -210,6 +198,8 @@ dr = st.sidebar.date_input("Order date range", value=(dmin.date(), dmax.date()),
 st.sidebar.caption("The date range applies to orders, purchase orders, returns and the stock trend. "
                    "Stock position and excess use the last snapshot up to the end date, measured against "
                    "average weekly demand over the full year.")
+
+st.sidebar.caption("Version: v3, simple target chart")
 
 if len(dr) != 2:
     st.info("Pick an end date to complete the range.")
@@ -255,14 +245,14 @@ if view == "Overview":
     with r2[4]: card(9, "🚫", "Cancelled sales orders", k["cancel_pct"], "%", 4.9, 2.5, False, RED, ORANGE)
 
     st.subheader("Where we stand against the target")
-    g = st.columns(3)
-    with g[0]:
-        gauge("Excess stock", k["excess_pct"], [0, 100], [(0, 50, "#C9F2DD"), (50, 83, "#FFE9B8"), (83, 100, "#FFD1DA")], 50)
-    with g[1]:
-        gauge("On-time purchase orders", k["ontime_po"], [0, 100], [(0, 46.6, "#FFD1DA"), (46.6, 70, "#FFE9B8"), (70, 100, "#C9F2DD")], 70)
-    with g[2]:
-        gauge("Delayed sales orders", k["delayed_pct"], [0, 25], [(0, 6, "#C9F2DD"), (6, 13.2, "#FFE9B8"), (13.2, 25, "#FFD1DA")], 6)
-    st.caption("The dark marker is the Task 1 target. Green means on target, amber better than the baseline, red no better than the baseline.")
+    names = ["Excess stock", "On-time purchase orders", "Delayed sales orders"]
+    now = [k["excess_pct"], k["ontime_po"], k["delayed_pct"]]
+    f = go.Figure()
+    f.add_bar(x=names, y=now, name="Now", marker_color=VIOLET, texttemplate="%{y:.1f}%", textposition="outside")
+    f.add_bar(x=names, y=[50, 70, 6], name="Target", marker_color=TEAL, texttemplate="%{y:.0f}%", textposition="outside")
+    f.update_layout(barmode="group", yaxis_title="% of stock value or orders", yaxis_range=[0, 105])
+    show(f, 320)
+    st.caption("Lower is better for excess stock and delayed orders, higher is better for on-time purchase orders.")
 
     c1, c2 = st.columns(2)
     with c1:
