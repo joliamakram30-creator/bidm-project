@@ -199,6 +199,8 @@ st.sidebar.caption("The date range applies to orders, purchase orders, returns a
                    "Stock position and excess use the last snapshot up to the end date, measured against "
                    "average weekly demand over the full year.")
 
+st.sidebar.caption("Version: v3, simple target chart")
+
 if len(dr) != 2:
     st.info("Pick an end date to complete the range.")
     st.stop()
