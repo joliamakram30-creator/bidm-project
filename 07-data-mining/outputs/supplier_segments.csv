@@ -1,0 +1,13 @@
+Supplier_Key,Supplier_Name,n_po,late_rate,avg_delay_days,severe_late_rate,fill_rate,avg_order_qty,reliability,segment
+1,India Supplier 1,101,0.5842,2.9406,0.1881,0.9287,759.7596,0.91,Short delays
+2,Bangladesh Supplier 2,146,0.4726,2.3767,0.1507,0.9241,720.9133,0.83,Short delays
+3,USA Supplier 3,121,0.5868,3.157,0.1901,0.9271,780.4846,0.88,Short delays
+4,Germany Supplier 4,123,0.5041,3.935,0.252,0.9231,783.4848,0.71,Short delays
+5,Germany Supplier 5,114,0.3772,0.9035,0.0877,0.9249,710.5126,0.98,Short delays
+6,Thailand Supplier 6,151,0.4172,1.4768,0.0927,0.9252,730.4459,0.94,Short delays
+7,India Supplier 7,180,0.4722,2.0944,0.1778,0.9276,738.0,0.89,Short delays
+8,USA Supplier 8,151,0.6026,6.5497,0.404,0.924,836.462,0.64,Long delays
+9,China Supplier 9,108,0.5833,4.963,0.3056,0.93,742.7257,0.76,Long delays
+10,India Supplier 10,185,0.6757,7.4973,0.4811,0.9238,753.0974,0.57,Long delays
+11,Germany Supplier 11,190,0.6158,6.1263,0.3842,0.9291,803.3951,0.62,Long delays
+12,Thailand Supplier 12,140,0.4643,2.7071,0.1929,0.9296,749.1259,,Short delays
