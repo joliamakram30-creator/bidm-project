@@ -13,9 +13,11 @@ streamlit run 08-streamlit/app.py
 
 ## What it shows
 
+The interface uses a colour-coded KPI grid, animated gauges and charts, and a pill navigation bar. Only the selected view is drawn, so every chart fits its card. Motion is switched off automatically for visitors who prefer reduced motion.
+
 Sidebar filters: warehouses, product categories, suppliers (purchase orders only) and an order date range.
 
-| Tab | Content |
+| View | Content |
 |---|---|
 | Overview | 10 KPI cards, each against its Task 1 baseline and target; late and delayed orders by month; stock and excess by warehouse |
 | Inventory | Task 7 inventory segments: excess by segment and warehouse, cover against demand, weekly stock value, 15 largest excess positions |
