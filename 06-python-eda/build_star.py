@@ -11,8 +11,17 @@ import csv, glob, os, re, datetime as dt
 import pandas as pd
 import numpy as np
 
-SRC = "/downloads"
-OUT = "/downloads/star_schema"
+import sys
+from pathlib import Path
+HERE = Path(__file__).resolve().parent
+# Usage: python build_star.py [folder_with_clean_csvs] [output_folder]
+# Default input: 06-python-eda/clean_source_csv/ (put the seven clean CSVs there:
+# Products, Warehouses, Suppliers, Inventory, Sales_Orders, Purchase_Orders, Returns).
+SRC = sys.argv[1] if len(sys.argv) > 1 else str(HERE / "clean_source_csv")
+OUT = sys.argv[2] if len(sys.argv) > 2 else str(HERE / "star_schema_rebuilt")
+if not os.path.isdir(SRC):
+    sys.exit(f"Input folder not found: {SRC}\nThe seven clean source CSVs are not part of the repository. "
+             "Pass their folder as the first argument.")
 os.makedirs(OUT, exist_ok=True)
 
 LOG = []
@@ -21,7 +30,10 @@ def log(msg):
     print(msg)
 
 def rd(name):
-    path = glob.glob(os.path.join(SRC, name + "-*.csv"))[0]
+    hits = glob.glob(os.path.join(SRC, name + ".csv")) + glob.glob(os.path.join(SRC, name + "-*.csv"))
+    if not hits:
+        sys.exit(f"Missing input file for {name!r} in {SRC} (expected {name}.csv or {name}-*.csv)")
+    path = hits[0]
     # 'NULL' is this export's representation of a SQL NULL (e.g. a delivery date
     # that never happened, Conflict_Fields on a trusted row).
     df = pd.read_csv(path, dtype=str, keep_default_na=False, encoding="utf-8-sig")
