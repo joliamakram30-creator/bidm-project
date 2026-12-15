@@ -1,1 +1,1 @@
-
+Shared source tables (Dim_Date, Dim_Product, Dim_Supplier, Dim_Warehouse, Fact_Operations), the mining feature table features_for_mining.csv and its data dictionary. 07-data-mining/data/ holds identical copies; keep them in sync if you edit.
