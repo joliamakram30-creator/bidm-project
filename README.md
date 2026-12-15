@@ -45,7 +45,7 @@ The report is the full record of the project, 44 pages, in this order.
 
 | Section | What it covers |
 |---|---|
-| Executive summary | The findings and the four priority actions, in two pages |
+| Executive summary | The findings and the recommendations, in two pages |
 | 1. The business problem and objectives | The KPI baselines every later stage is measured against, and the objectives |
 | 2. Data foundation: the star schema | One fact table and four dimensions, the grain of a fact row, and the design choices |
 | 3. Extract, transform and load | What the pipeline does, the row accounting, and the data quality findings that matter downstream |
@@ -75,7 +75,7 @@ The work runs in order, each stage taking the output of the one before it.
 | 8 | `08-streamlit/` | Interactive Streamlit dashboard |
 | 9 | `09-power bi/` | Power BI dashboard (`PowerBI_Dashboard.pbix`) and its model inputs |
 
-Stage 6 is the one stage whose code does not sit inside its own folder. The Python analysis runs from the repository root: the two notebooks are in `notebooks/`, the tables they read are in `data/`, and the charts they save are in `outputs/figures/`. The `06-python-eda/` folder holds that stage's own README, `build_star.py` which rebuilds the star schema tables, and `VERIFICATION.md` with the checks run against the database.
+Stage 6 is the one stage whose code does not sit inside its own folder. The Python analysis runs from the repository root: the two notebooks are in `notebooks/`, the tables they read are in `data/`, and the charts they save are in `outputs/figures/`. The `06-python-eda/` folder holds that stage's own README, `build_star.py` which rebuilds the star schema tables from the clean source CSVs (not bundled), and `VERIFICATION.md` with the checks run against the database.
 
 The shared source tables are in `data/`, together with the feature table used by the mining stage and its data dictionary. `.streamlit/config.toml` holds the dashboard theme.
 
@@ -89,7 +89,7 @@ Inventory snapshots exist for 200 of the 400 possible product and warehouse pair
 
 ## Key results
 
-The ten KPIs below are the Task 1 baselines. The targets are the Stage 1 targets proposed in the report.
+The KPIs below are the Task 1 baselines. The targets are the Stage 1 targets proposed in the report. Average purchase order delay is net of early arrivals (a signed average); late orders alone were late by 9.0 days on average.
 
 | KPI | Baseline | Stage 1 target |
 |---|---|---|
@@ -102,14 +102,14 @@ The ten KPIs below are the Task 1 baselines. The targets are the Stage 1 targets
 | Order cancellation rate | 4.9% | 2.5% or less |
 | Purchase order fill rate | 92.6% | 97% or more |
 
-Two further baselines: weeks of cover 66.9, and return rate 1.0%.
+Two further baselines: weeks of cover 66.9, and return rate 1.0%. The return rate depends on the definition: 1.0% is the Task 1 baseline, 1.04% divides by non-cancelled sales (Python and Streamlit), and 1.02% divides by all sales (Power BI). See Appendix A of the report. The Streamlit app shows ten KPI cards, the eight above plus weeks of cover and return rate.
 
 What the analysis found:
 
 - **Inventory.** 83% of inventory value sits above 26 weeks of demand. The clustering finds four inventory segments from weeks of cover and weekly demand, and two of them hold 129 of the 200 recorded positions and 88.4% of all excess stock: 57 severe excess slow movers and 72 high excess fast movers. The two groups need opposite actions, so they are treated separately in the recommendations.
-- **Suppliers.** Suppliers 8, 9, 10 and 11 receive 37% of delivered purchase orders but produce 43% of late orders and 55% of delay days. Their late rate is 62.5% against 48.0% for the other eight, and their average delay is 6.3 days against 2.5. Fixing them alone moves the late rate from 53.4% to about 48.0%, short of the 30% target, so supplier work is necessary and not sufficient.
+- **Suppliers.** Suppliers 8, 9, 10 and 11 receive 37% of delivered purchase orders but produce 43% of late orders and 55% of delay days. Their late rate is 62.5% against 48.0% for the other eight, and their average delay, net of early arrivals, is 6.3 days against 2.5 (counting late orders only, 11.5 days against 7.1). Fixing them alone moves the late rate from 53.4% to about 48.0%, short of the 30% target, so supplier work is necessary and not sufficient.
 - **Modelling.** The supplier and inventory clusters are strong enough to prioritise human review. The order-level classifiers are not: the best ROC-AUC is about 0.59 on the test set and 0.55 on later orders, against 0.50 for random guessing. The recommendation is therefore to use scorecards and segments, not automatic approve or reject.
-- **Recommendations.** Four priority actions: control replenishment, reset stock policy, manage the four priority suppliers, and correct promised dates. Six supporting actions cover data repair, KPI definitions and governance. The roadmap runs 0 to 30 days, 31 to 90 days, 3 to 6 months and 6 to 12 months, with one non-negotiable guardrail: keep the share of snapshots below safety stock at or under 1%.
+- **Recommendations.** Seven, in order of priority: R1 reconcile purchasing and inventory data, R2 stop adding to the excess, R3 run an active clearance programme, R4 reduce stock at Bengaluru and Chennai first, R5 put suppliers 8, 9, 10 and 11 on an improvement plan, R6 set realistic expected dates for every supplier, and R7 record why customer orders fail. The action plan runs weeks 1 to 2, weeks 3 to 6, months 2 to 6 and months 4 to 12, with one guardrail: keep the share of snapshots below safety stock at or under 1%. Targets for delayed and cancelled orders cannot be promised from the current data.
 
 ## Running the code
 
@@ -119,7 +119,7 @@ What the analysis found:
 pip install -r requirements.txt
 ```
 
-Then open the notebooks in order, `notebooks/01_load_and_describe.ipynb` and `notebooks/02_trends_relationships_features.ipynb`, from Jupyter or VS Code. Each notebook resolves the project root itself, so it runs from inside the notebooks folder or from the project root. `06-python-eda/build_star.py` rebuilds the star schema tables, and `06-python-eda/VERIFICATION.md` records the checks run against the database.
+The root `requirements.txt` covers stages 6 and 8. For the data mining notebooks also install `07-data-mining/requirements.txt` (adds seaborn and scikit-learn). Then open the notebooks in order, `notebooks/01_load_and_describe.ipynb` and `notebooks/02_trends_relationships_features.ipynb`, from Jupyter or VS Code. Each notebook resolves the project root itself, so it runs from inside the notebooks folder or from the project root. `06-python-eda/build_star.py` rebuilds the star schema tables from the seven clean source CSVs (not included in this repository; see its header for the expected folder), and `06-python-eda/VERIFICATION.md` records the checks run against the database.
 
 **Data mining (stage 7)**
 
