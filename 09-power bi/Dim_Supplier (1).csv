@@ -1,0 +1,14 @@
+Supplier_Key,Supplier_ID,Supplier_Name,Country,Lead_Time_Days,Reliability_Score
+-1,UNKNOWN,Unknown Supplier,,,
+1,SUP001,India Supplier 1,Bangladesh,,0.91
+2,SUP002,Bangladesh Supplier 2,Bangladesh,,0.83
+3,SUP003,USA Supplier 3,Bangladesh,21,0.88
+4,SUP004,Germany Supplier 4,Bangladesh,37,0.71
+5,SUP005,Germany Supplier 5,Germany,26,0.98
+6,SUP006,Thailand Supplier 6,India,22,0.94
+7,SUP007,India Supplier 7,Bangladesh,23,0.89
+8,SUP008,USA Supplier 8,Germany,14,0.64
+9,SUP009,China Supplier 9,Germany,,0.76
+10,SUP010,India Supplier 10,Vietnam,27,0.57
+11,SUP011,Germany Supplier 11,China,,0.62
+12,SUP012,Thailand Supplier 12,Thailand,7,

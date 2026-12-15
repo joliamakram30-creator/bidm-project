@@ -1,0 +1,5 @@
+Model,Accuracy,Precision,Recall,F1,ROC-AUC,PR-AUC,CV ROC-AUC (mean),CV ROC-AUC (std),CV PR-AUC (mean),CV PR-AUC (std),Time-split ROC-AUC,Time-split PR-AUC
+Baseline (majority class),0.535,0.535,1.0,0.697,0.5,0.535,0.5,0.0,0.534,0.001,0.5,0.533
+Logistic Regression,0.556,0.574,0.656,0.612,0.574,0.594,0.578,0.008,0.604,0.01,0.554,0.57
+Decision Tree,0.556,0.581,0.607,0.594,0.554,0.565,0.55,0.027,0.573,0.024,0.551,0.57
+Random Forest,0.567,0.574,0.738,0.646,0.585,0.59,0.58,0.015,0.594,0.011,0.553,0.576
